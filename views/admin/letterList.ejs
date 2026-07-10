@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Letters' }) %>
+</head>
+<body class="app-body admin-body">
+  <%- include('../partials/hearts') %>
+  <%- include('../partials/nav') %>
+
+  <main class="admin-wrap">
+    <h1 class="page-title">Letters</h1>
+
+    <% if (regularUsers.length === 0) { %>
+      <p class="empty-state glass">No User accounts have registered yet.</p>
+    <% } else { %>
+      <% regularUsers.forEach(u => { %>
+        <a href="/admin/letter/<%= u.id %>" class="answer-card glass" style="display:block; text-decoration:none;">
+          <h2 class="section-title" style="margin: 0 0 0.5rem;"><%= u.username %></h2>
+          <p class="answer-text" style="margin:0;">
+            <%= u.letter_submitted ? 'Letter submitted' : 'Not submitted yet' %>
+          </p>
+        </a>
+      <% }) %>
+    <% } %>
+  </main>
+</body>
+</html>

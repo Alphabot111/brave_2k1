@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Users' }) %>
+</head>
+<body class="app-body admin-body">
+  <%- include('../partials/hearts') %>
+  <%- include('../partials/nav') %>
+
+  <main class="admin-wrap">
+    <h1 class="page-title">Users</h1>
+
+    <% users.forEach(u => { %>
+      <div class="answer-card glass">
+        <h2 class="section-title" style="margin-top:0;"><%= u.username %> <span class="badge"><%= u.role %></span></h2>
+        <p class="answer-text">
+          Joined: <%= u.created_at %><br>
+          Last login: <%= u.last_login || 'Never' %><br>
+          Questionnaire: <%= u.questions_completed ? 'Completed' : 'In progress' %><br>
+          Letter: <%= u.letter_submitted ? 'Submitted' : 'Not submitted' %>
+        </p>
+        <p class="answer-meta">Recent logins:</p>
+        <ul class="login-history-list">
+          <% if (u.history.length === 0) { %>
+            <li>No login history yet.</li>
+          <% } %>
+          <% u.history.forEach(h => { %>
+            <li><%= h.created_at %> — <%= h.ip %> — <%= h.user_agent %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% }) %>
+  </main>
+</body>
+</html>

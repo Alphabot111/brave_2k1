@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Admin Dashboard' }) %>
+</head>
+<body class="app-body admin-body">
+  <%- include('../partials/hearts') %>
+  <%- include('../partials/nav') %>
+
+  <main class="admin-wrap">
+    <h1 class="page-title">Overview</h1>
+
+    <div class="stat-grid">
+      <div class="stat-card glass">
+        <p class="stat-label">Registered Users</p>
+        <p class="stat-value"><%= users.length %> / 4</p>
+      </div>
+      <div class="stat-card glass">
+        <p class="stat-label">Questionnaires Completed</p>
+        <p class="stat-value"><%= regularUsers.filter(u => u.questions_completed).length %> / <%= regularUsers.length %></p>
+      </div>
+      <div class="stat-card glass">
+        <p class="stat-label">Letters Submitted</p>
+        <p class="stat-value"><%= regularUsers.filter(u => u.letter_submitted).length %> / <%= regularUsers.length %></p>
+      </div>
+      <div class="stat-card glass">
+        <p class="stat-label">Currently Online</p>
+        <p class="stat-value"><%= regularUsers.filter(u => u.is_online).length %> / <%= regularUsers.length %></p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Users</h2>
+    <div class="table-wrap glass">
+      <table class="data-table">
+        <thead>
+          <tr><th>Username</th><th>Role</th><th>Last Login</th><th>Questionnaire</th><th>Letter</th></tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+            <tr>
+              <td><%= u.username %></td>
+              <td><span class="badge"><%= u.role %></span></td>
+              <td><%= u.last_login || 'Never' %></td>
+              <td><%= u.questions_completed ? '✅' : '—' %></td>
+              <td><%= u.letter_submitted ? '✅' : '—' %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Active User Session</h2>
+    <div class="table-wrap glass" id="activeSessionSection">
+      <% if (regularUsers.length === 0) { %>
+        <p class="empty-state" style="margin:0; padding:1rem 0;">No User accounts have registered yet.</p>
+      <% } else { %>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Status</th>
+              <th>Login Time</th>
+              <th>Last Activity</th>
+              <th>Session Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% regularUsers.forEach(u => { %>
+              <tr>
+                <td><%= u.username %></td>
+                <td>
+                  <span class="badge" style="background: <%= u.is_online ? 'rgba(63,143,95,0.2)' : 'rgba(140,100,160,0.15)' %>; color: <%= u.is_online ? '#3f8f5f' : '#6b5c85' %>;">
+                    <%= u.is_online ? 'Online' : 'Offline' %>
+                  </span>
+                </td>
+                <td><%= u.last_login || 'Never' %></td>
+                <td><%= u.last_activity || '—' %></td>
+                <td><%= u.is_online ? 'Active' : 'No active session' %></td>
+                <td>
+                  <% if (u.is_online) { %>
+                    <button type="button" class="btn btn-ghost force-logout-btn" data-user-id="<%= u.id %>">Force Logout User</button>
+                  <% } else { %>
+                    &mdash;
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+
+    <div class="admin-quicklinks">
+      <a href="/admin/answers" class="btn btn-ghost">View Answers</a>
+      <a href="/admin/letter" class="btn btn-ghost">View Letters</a>
+      <a href="/admin/users" class="btn btn-ghost">Manage Users</a>
+      <a href="/admin/settings" class="btn btn-ghost">Settings</a>
+    </div>
+  </main>
+
+  <script src="/js/adminSessions.js" data-force-logout-url="/admin/sessions/force-logout"></script>
+</body>
+</html>

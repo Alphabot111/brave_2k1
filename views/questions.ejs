@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'A Few Questions' }) %>
+</head>
+<body class="app-body">
+  <%- include('partials/hearts') %>
+  <%- include('partials/nav') %>
+
+  <main class="questions-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="progress-label"><span id="progressText">1</span> of <%= questions.length %></p>
+
+    <div class="question-card glass" id="questionCard" data-answers='<%- JSON.stringify(answersMap).replace(/</g, "\\u003c") %>'>
+      <% questions.forEach((q, i) => { %>
+        <div class="question-slide" data-index="<%= i %>" data-id="<%= q.id %>" data-required="true" <%= i === 0 ? '' : 'hidden' %>>
+          <p class="question-section"><%= q.section %></p>
+          <h2 class="question-prompt"><%= q.prompt %></h2>
+          <% if (q.type === 'textarea') { %>
+            <textarea class="question-input" data-qid="<%= q.id %>" rows="5" maxlength="5000" placeholder="Take your time..."><%= answersMap[q.id] || '' %></textarea>
+          <% } else { %>
+            <input type="text" class="question-input" data-qid="<%= q.id %>" maxlength="500" placeholder="Type your answer..." value="<%= answersMap[q.id] || '' %>">
+          <% } %>
+          <p class="autosave-indicator" data-indicator="<%= q.id %>">&nbsp;</p>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="question-actions">
+      <button type="button" class="btn btn-ghost" id="prevBtn" disabled>Previous</button>
+      <button type="button" class="btn btn-primary" id="nextBtn" disabled>Next</button>
+    </div>
+  </main>
+
+  <script src="/js/questions.js"></script>
+</body>
+</html>

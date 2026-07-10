@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Register' }) %>
+</head>
+<body class="auth-body">
+  <%- include('partials/hearts') %>
+  <div class="auth-wrapper">
+    <div class="auth-card glass">
+      <h1 class="brand-title">For You <span class="heart-inline">❤️</span></h1>
+      <p class="auth-subtitle">This place is for a small, invited circle.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <% if (closed) { %>
+        <p class="auth-footer">Registration has closed. <a href="/login">Go to login</a></p>
+      <% } else { %>
+        <form action="/register" method="POST" class="auth-form" autocomplete="off">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" value="<%= values.username || '' %>" required maxlength="30">
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required minlength="8">
+
+          <label for="inviteCode">Invitation Code</label>
+          <input type="text" id="inviteCode" name="inviteCode" required>
+
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+        <p class="auth-footer">Already have an account? <a href="/login">Sign in</a></p>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: title }) %>
+</head>
+<body class="app-body admin-body">
+  <%- include('../partials/hearts') %>
+  <%- include('../partials/nav') %>
+
+  <main class="admin-wrap">
+    <div class="admin-header-row">
+      <h1 class="page-title"><%= her.username %>'s Letter</h1>
+      <div class="admin-header-actions no-print">
+        <a href="/admin/letter" class="btn btn-ghost">All Users</a>
+      </div>
+    </div>
+
+    <% if (!her) { %>
+      <p class="empty-state glass">This user hasn't registered yet.</p>
+    <% } else if (!letter || !letter.content) { %>
+      <p class="empty-state glass">This user hasn't submitted a letter yet.</p>
+    <% } else { %>
+      <p class="answer-meta">Submitted: <%= letter.submitted_at || 'Not submitted' %> · Last updated: <%= letter.updated_at %></p>
+
+      <div class="write-card glass">
+        <textarea id="letterEditor" class="letter-editor"><%= letter.content %></textarea>
+        <div class="write-meta">
+          <span id="charCount">0</span> characters
+          <span class="autosave-status" id="autosaveStatus">&nbsp;</span>
+        </div>
+        <div class="write-actions">
+          <button type="button" class="btn btn-primary" id="submitLetterBtn">Save Edits</button>
+          <button type="button" class="btn btn-ghost" id="deleteLetterBtn">Delete Letter</button>
+        </div>
+      </div>
+    <% } %>
+  </main>
+
+  <script src="/js/writeLetter.js" data-submit-url="/admin/letter/<%= her.id %>/update" data-autosave-url="/admin/letter/<%= her.id %>/update" data-redirect="" data-delete-url="/admin/letter/<%= her.id %>/delete"></script>
+</body>
+</html>

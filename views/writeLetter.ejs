@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'A Letter From You' }) %>
+</head>
+<body class="app-body">
+  <%- include('partials/hearts') %>
+  <%- include('partials/nav') %>
+
+  <main class="write-wrap">
+    <div class="write-card glass">
+      <h1 class="letter-title">A Letter From You ❤️</h1>
+      <p class="write-subtitle">Write anything you want. No pressure, no rules — just you.</p>
+
+      <textarea id="letterEditor" class="letter-editor" maxlength="20000" placeholder="Dear..."><%= (letter && letter.content) || '' %></textarea>
+
+      <div class="write-meta">
+        <span id="charCount">0</span> / 20000 characters
+        <span class="autosave-status" id="autosaveStatus">&nbsp;</span>
+      </div>
+
+      <div class="write-actions">
+        <button type="button" class="btn btn-primary" id="submitLetterBtn">Submit My Letter</button>
+      </div>
+      <p class="write-note">You can still edit this later from "My Letters."</p>
+    </div>
+  </main>
+
+  <script src="/js/writeLetter.js" data-submit-url="/write-letter/submit" data-autosave-url="/write-letter/autosave" data-redirect="/thank-you"></script>
+</body>
+</html>

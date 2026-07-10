@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'For You' }) %>
+</head>
+<body class="app-body letter-body">
+  <%- include('partials/hearts') %>
+  <%- include('partials/nav') %>
+
+  <main class="letter-wrap">
+    <div class="paper-letter glass reveal">
+      <h1 class="letter-title"><%= letter.title %></h1>
+      <div class="letter-body-text">
+        <% letter.body.split('\n\n').forEach(paragraph => { %>
+          <p><%= paragraph %></p>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="letter-actions">
+      <% if (!rereading) { %>
+        <a href="/appreciation" class="btn btn-primary">Continue</a>
+      <% } else { %>
+        <a href="/my-letters" class="btn btn-primary">Back to My Letters</a>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

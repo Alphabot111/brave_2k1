@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'My Letters' }) %>
+</head>
+<body class="app-body">
+  <%- include('partials/hearts') %>
+  <%- include('partials/nav', { navShowMyLetters: false }) %>
+
+  <main class="mylet-wrap">
+    <h1 class="page-title">My Letters</h1>
+
+    <div class="mylet-grid">
+      <a href="/love-letter" class="mylet-card glass">
+        <h2>For You</h2>
+        <p>Reread the letter I wrote for you.</p>
+      </a>
+      <a href="/appreciation" class="mylet-card glass">
+        <h2>Thank You</h2>
+        <p>Reread my note of appreciation.</p>
+      </a>
+    </div>
+
+    <div class="write-card glass" style="margin-top: 2rem;">
+      <h2 class="letter-title" style="font-size: 1.6rem;">A Letter From You ❤️</h2>
+      <p class="write-subtitle">You can edit what you wrote any time.</p>
+
+      <textarea id="letterEditor" class="letter-editor" maxlength="20000"><%= (myLetter && myLetter.content) || '' %></textarea>
+
+      <div class="write-meta">
+        <span id="charCount">0</span> / 20000 characters
+        <span class="autosave-status" id="autosaveStatus">&nbsp;</span>
+      </div>
+
+      <div class="write-actions">
+        <button type="button" class="btn btn-primary" id="submitLetterBtn">Save Changes</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/writeLetter.js" data-submit-url="/my-letters/update" data-autosave-url="/my-letters/update" data-redirect=""></script>
+</body>
+</html>

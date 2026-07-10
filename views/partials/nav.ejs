@@ -1,0 +1,22 @@
+<% if (currentUser) { %>
+<nav class="topnav">
+  <div class="topnav-brand">For You <span class="heart-inline">❤️</span></div>
+  <div class="topnav-links">
+    <% if (currentUser.role === 'user') { %>
+      <% if (locals.navShowMyLetters) { %><a href="/my-letters">My Letters</a><% } %>
+    <% } else { %>
+      <a href="/admin">Dashboard</a>
+      <a href="/admin/answers">Answers</a>
+      <a href="/admin/letter">Letters</a>
+      <a href="/admin/users">Users</a>
+      <a href="/admin/settings">Settings</a>
+    <% } %>
+    <form action="/logout" method="POST" class="inline-form">
+      <button type="submit" class="link-button">Logout</button>
+    </form>
+  </div>
+</nav>
+<% if (currentUser.role === 'user') { %>
+  <script src="/js/sessionWatch.js" data-status-url="/session/status" data-login-url="/login?ended=1"></script>
+<% } %>
+<% } %>

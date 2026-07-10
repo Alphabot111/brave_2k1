@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: title }) %>
+</head>
+<body class="app-body admin-body">
+  <%- include('../partials/hearts') %>
+  <%- include('../partials/nav') %>
+
+  <main class="admin-wrap">
+    <div class="admin-header-row">
+      <h1 class="page-title"><%= her.username %>'s Answers</h1>
+      <div class="admin-header-actions no-print">
+        <a href="/admin/answers" class="btn btn-ghost">All Users</a>
+        <form action="/admin/answers/<%= her.id %>" method="GET" class="inline-form">
+          <input type="text" name="q" placeholder="Search answers..." value="<%= search %>">
+          <button type="submit" class="btn btn-ghost">Search</button>
+        </form>
+        <a href="/admin/answers/<%= her.id %>/export.json" class="btn btn-ghost">Export JSON</a>
+        <button onclick="window.print()" class="btn btn-ghost">Print</button>
+      </div>
+    </div>
+
+    <% if (!her) { %>
+      <p class="empty-state glass">This user hasn't registered yet.</p>
+    <% } else if (answers.length === 0) { %>
+      <p class="empty-state glass">No answers match your search.</p>
+    <% } else { %>
+      <% let currentSection = null; %>
+      <% answers.forEach(a => { %>
+        <% if (a.section !== currentSection) { currentSection = a.section; %>
+          <h2 class="section-title"><%= currentSection %></h2>
+        <% } %>
+        <div class="answer-card glass">
+          <p class="answer-question"><%= a.prompt %></p>
+          <p class="answer-text"><%= a.answer || '(no answer yet)' %></p>
+          <% if (a.updated_at) { %><p class="answer-meta">Updated <%= a.updated_at %></p><% } %>
+        </div>
+      <% }) %>
+    <% } %>
+  </main>
+</body>
+</html>

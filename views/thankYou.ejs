@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Thank You' }) %>
+</head>
+<body class="app-body letter-body">
+  <%- include('partials/hearts') %>
+  <%- include('partials/nav') %>
+
+  <main class="letter-wrap">
+    <div class="paper-letter glass reveal thank-you-card">
+      <div class="big-heart">❤️</div>
+      <h1 class="letter-title">Thank You</h1>
+      <p class="thank-you-text">
+        Thank you for reading, for answering honestly, and for taking the time to write something back.
+        Whatever happens next, this meant a lot to me.
+      </p>
+    </div>
+
+    <div class="letter-actions">
+      <a href="/my-letters" class="btn btn-primary">Go to My Letters</a>
+    </div>
+  </main>
+</body>
+</html>

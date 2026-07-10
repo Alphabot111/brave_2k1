@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: 'Forbidden' }) %>
+</head>
+<body class="auth-body">
+  <%- include('../partials/hearts') %>
+  <div class="auth-wrapper">
+    <div class="auth-card glass" style="text-align:center;">
+      <h1 class="brand-title">403</h1>
+      <p class="auth-subtitle"><%= typeof message !== 'undefined' ? message : 'You do not have permission to view this page.' %></p>
+      <a href="/" class="btn btn-primary">Go Home</a>
+    </div>
+  </div>
+</body>
+</html>

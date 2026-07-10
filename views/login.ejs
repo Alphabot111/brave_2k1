@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { title: 'Login' }) %>
+</head>
+<body class="auth-body">
+  <%- include('partials/hearts') %>
+  <div class="auth-wrapper">
+    <div class="auth-card glass">
+      <h1 class="brand-title">For You <span class="heart-inline">❤️</span></h1>
+      <p class="auth-subtitle">A quiet little place, just for us.</p>
+
+      <% if (typeof sessionEnded !== 'undefined' && sessionEnded) { %>
+        <div class="alert alert-error">Your session has ended. Please log in again.</div>
+      <% } %>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST" class="auth-form" autocomplete="off">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="<%= values.username || '' %>" required maxlength="30">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="8">
+
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <p class="auth-footer">New here? <a href="/register">Register with an invitation</a></p>
+    </div>
+  </div>
+</body>
+</html>
